@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bravos Planejados | Interiores - Móveis Planejados de Luxo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="shortcut icon" href="imagens/logo bravos.jpeg" type="image/x-icon">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0A0A0A;
+            color: #FFFFFF;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* ========== ANIMAÇÕES ========== */
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+        }
+
+        .fade-up {
+            transform: translateY(40px);
+        }
+        .fade-up.animated {
+            transform: translateY(0);
+        }
+
+        .fade-left {
+            transform: translateX(-40px);
+        }
+        .fade-left.animated {
+            transform: translateX(0);
+        }
+
+        .fade-right {
+            transform: translateX(40px);
+        }
+        .fade-right.animated {
+            transform: translateX(0);
+        }
+
+        .zoom {
+            transform: scale(0.9);
+        }
+        .zoom.animated {
+            transform: scale(1);
+        }
+
+        /* header */
+        header {
+            background: #0A0A0A;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .header-scroll {
+            background: rgba(10, 10, 10, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FF6B00 0%, #FF8C2E 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo span {
+            font-weight: 300;
+            color: #FFFFFF;
+        }
+
+        .logo p {
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: #FF6B00;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #FFFFFF;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #FF6B00;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: #FF6B00;
+        }
+
+        .btn-nav {
+            background: #FF6B00;
+            color: white !important;
+            padding: 8px 20px;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .btn-nav::after {
+            display: none;
+        }
+
+        .btn-nav:hover {
+            background: #E05F00;
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            background: linear-gradient(110deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.5) 100%), url('imagens/logo bravos.jpeg');
+            padding: 120px 0;
+            position: relative;
+            overflow: hidden;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-badge {
+            background: rgba(255,107,0,0.2);
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 60px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #FF6B00;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .hero-content h2 {
+            font-size: 2.5rem;
+            line-height: 1.2;
+            font-weight: 800;
+            color: #FFFFFF;
+            margin-bottom: 15px;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .hero-content p {
+            font-size: 1rem;
+            color: #CCCCCC;
+            margin-bottom: 25px;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .hero-content .btn-primary {
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+        }
+
+        .btn-primary {
+            background: #FF6B00;
+            padding: 12px 32px;
+            border-radius: 60px;
+            color: white;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            box-shadow: 0 8px 20px rgba(255,107,0,0.3);
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary:hover {
+            background: #E05F00;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(255,107,0,0.4);
+        }
+
+        .premium-diffs {
+            background: #121212;
+            padding: 60px 0;
+        }
+
+        .diffs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .diff-card {
+            background: #1A1A1A;
+            padding: 30px 20px;
+            border-radius: 24px;
+            text-align: center;
+            transition: all 0.4s;
+            border: 1px solid #2A2A2A;
+        }
+
+        .diff-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 35px rgba(0,0,0,0.3);
+            border-color: #FF6B00;
+        }
+
+        .diff-card i {
+            font-size: 2.5rem;
+            transition: transform 0.3s;
+            color: #FF6B00;
+        }
+
+        .diff-card:hover i {
+            transform: scale(1.1);
+        }
+
+        .diff-card h3 {
+            margin: 12px 0;
+            font-size: 1.2rem;
+            color: #FFFFFF;
+        }
+
+        .diff-card p {
+            font-size: 0.85rem;
+            color: #AAAAAA;
+        }
+
+        .projetos-section {
+            padding: 60px 0;
+            background: #0A0A0A;
+        }
+
+        .projetos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .projeto-card {
+            border-radius: 24px;
+            overflow: hidden;
+            background: #1A1A1A;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.3);
+            transition: all 0.4s;
+        }
+
+        .projeto-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 45px rgba(0,0,0,0.4);
+        }
+
+        .projeto-img-container {
+            width: 100%;
+            height: 260px;
+            overflow: hidden;
+            background: #2A2A2A;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .projeto-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+
+        .projeto-card:hover .projeto-img-container img {
+            transform: scale(1.08);
+        }
+
+        .projeto-info {
+            padding: 20px;
+        }
+
+        .projeto-info h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 8px;
+        }
+
+        .projeto-info p {
+            font-size: 0.85rem;
+            color: #AAAAAA;
+            line-height: 1.4;
+        }
+
+        /* FEEDBACK SECTION - CARROSSEL DUPLO ESTILO GOOGLE */
+        .feedback-section {
+            padding: 60px 0;
+            background: #121212;
+            overflow: hidden;
+        }
+
+        /* Carrossel superior (vai para direita) */
+        .carousel-right {
+            width: 100%;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .carousel-right-track {
+            display: flex;
+            gap: 25px;
+            animation: scrollRight 100s linear infinite;
+            width: max-content;
+        }
+
+        .carousel-right-track:hover {
+            animation-play-state: paused;
+        }
+
+        /* Carrossel inferior (vai para esquerda) */
+        .carousel-left {
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .carousel-left-track {
+            display: flex;
+            gap: 25px;
+            animation: scrollLeft 100s linear infinite;
+            width: max-content;
+        }
+
+        .carousel-left-track:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes scrollRight {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @keyframes scrollLeft {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0); }
+        }
+
+        /* Card de Feedback estilo Google */
+        .feedback-card {
+            background: #2A2A2A;
+            border-radius: 16px;
+            padding: 24px;
+            width: 320px;
+            flex-shrink: 0;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .feedback-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+            background: #333333;
+        }
+
+        /* Cabeçalho do feedback */
+        .feedback-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .feedback-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #FF6B00;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .feedback-avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .feedback-info {
+            flex: 1;
+        }
+
+        .feedback-name {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #FFFFFF;
+            margin-bottom: 4px;
+        }
+
+        .feedback-date {
+            font-size: 0.7rem;
+            color: #888888;
+        }
+
+        /* Estrelas de avaliação */
+        .feedback-stars {
+            margin-bottom: 12px;
+        }
+
+        .feedback-stars i {
+            color: #FFB800;
+            font-size: 0.85rem;
+            margin-right: 2px;
+        }
+
+        .feedback-stars i.gray {
+            color: #555555;
+        }
+
+        /* Texto do feedback */
+        .feedback-text {
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: #CCCCCC;
+            margin-bottom: 12px;
+        }
+
+        /* Fonte do Google */
+        .feedback-source {
+            font-size: 0.7rem;
+            color: #FF6B00;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .feedback-source i {
+            font-size: 0.8rem;
+        }
+
+        .blog-section {
+            padding: 80px 0;
+            background: #121212;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 35px;
+            margin-top: 40px;
+        }
+
+        .blog-card {
+            background: #1A1A1A;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            transition: all 0.4s;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 45px rgba(0,0,0,0.4);
+        }
+
+        .blog-img {
+            width: 100%;
+            height: 280px;
+            overflow: hidden;
+            background: #2A2A2A;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .blog-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .blog-card:hover .blog-img img {
+            transform: scale(1.05);
+        }
+
+        .blog-img::after {
+            content: '\f00e';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.7);
+            color: #FF6B00;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+
+        .blog-img:hover::after {
+            opacity: 1;
+        }
+
+        .blog-content {
+            padding: 28px;
+        }
+
+        .blog-content h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 8px;
+        }
+
+        .blog-content > p {
+            font-size: 0.95rem;
+            color: #FF6B00;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .blog-details {
+            margin: 20px 0;
+            padding: 15px 0;
+            border-top: 1px solid #2A2A2A;
+            border-bottom: 1px solid #2A2A2A;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-size: 0.85rem;
+            color: #CCCCCC;
+            line-height: 1.4;
+        }
+
+        .detail-item i {
+            color: #FF6B00;
+            margin-top: 2px;
+            min-width: 18px;
+        }
+
+        .detail-number {
+            color: #FF6B00;
+            font-weight: 700;
+            min-width: 30px;
+            font-size: 0.9rem;
+        }
+
+        .detail-text {
+            color: #CCCCCC;
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+
+        .btn-blog {
+            display: inline-block;
+            background: transparent;
+            border: 2px solid #FF6B00;
+            color: #FF6B00;
+            padding: 12px 24px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            margin-top: 15px;
+            text-align: center;
+            width: 100%;
+        }
+
+        .btn-blog:hover {
+            background: #FF6B00;
+            color: #FFFFFF;
+            transform: translateX(5px);
+        }
+
+        .equipe-section {
+            padding: 80px 0;
+            background: #0A0A0A;
+        }
+
+        .equipe-grid {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .membro-card {
+            text-align: center;
+            flex: 1;
+            max-width: 320px;
+            background: #1A1A1A;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            transition: all 0.4s;
+        }
+
+        .membro-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 50px rgba(0,0,0,0.4);
+        }
+
+        .membro-foto {
+            width: 100%;
+            height: 320px;
+            overflow: hidden;
+            background: #2A2A2A;
+            position: relative;
+        }
+
+        .membro-foto img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+
+        .membro-card:hover .membro-foto img {
+            transform: scale(1.08);
+        }
+
+        .membro-info {
+            padding: 24px 20px 28px;
+        }
+
+        .membro-info h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 6px;
+        }
+
+        .membro-info .cargo {
+            color: #FF6B00;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .membro-info .descricao {
+            color: #AAAAAA;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .social-links {
+            margin-top: 16px;
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .social-links a {
+            color: #FF6B00;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            opacity: 0.7;
+        }
+
+        .social-links a:hover {
+            opacity: 1;
+            transform: translateY(-3px);
+        }
+
+        .faq-section {
+            padding: 60px 0;
+            background: #0A0A0A;
+        }
+
+        .faq-list {
+            max-width: 800px;
+            margin: 40px auto 0;
+        }
+
+        .faq-item {
+            background: #1A1A1A;
+            margin-bottom: 12px;
+            border-radius: 18px;
+            padding: 0 20px;
+            transition: all 0.3s;
+        }
+
+        .faq-item:hover {
+            transform: translateX(5px);
+        }
+
+        .faq-question {
+            font-weight: 700;
+            padding: 16px 0;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            color: #FFFFFF;
+        }
+
+        .faq-question:hover {
+            color: #FF6B00;
+        }
+
+        .faq-answer {
+            padding-bottom: 16px;
+            color: #AAAAAA;
+            display: none;
+            font-size: 0.85rem;
+        }
+
+        .cta-final {
+            background: linear-gradient(135deg, #FF6B00 0%, #E05F00 100%);
+            border-radius: 40px;
+            padding: 50px 40px;
+            text-align: center;
+            color: white;
+            margin: 30px auto;
+            transition: all 0.3s;
+        }
+
+        .cta-final:hover {
+            transform: scale(1.01);
+            box-shadow: 0 20px 40px rgba(255,107,0,0.3);
+        }
+
+        .cta-final h2 {
+            font-size: 1.8rem;
+        }
+
+        .cta-final p {
+            font-size: 0.95rem;
+        }
+
+        footer {
+            background: #050505;
+            color: #AAAAAA;
+            padding: 50px 0 25px;
+        }
+
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-col {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .footer-col h3, .footer-col h4 {
+            margin-bottom: 12px;
+            font-size: 1rem;
+            color: #FFFFFF;
+        }
+
+        .footer-col p {
+            font-size: 0.8rem;
+            margin-bottom: 8px;
+        }
+
+        .mapa-container {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #2A2A2A;
+        }
+
+        .mapa-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,107,0,0.15);
+            padding: 12px 16px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #FFFFFF;
+            transition: all 0.3s;
+            margin-top: 12px;
+        }
+
+        .mapa-link:hover {
+            background: rgba(255,107,0,0.3);
+            transform: translateX(5px);
+        }
+
+        .mapa-link i {
+            font-size: 1.5rem;
+            color: #FF6B00;
+        }
+
+        .mapa-link span {
+            font-size: 0.85rem;
+        }
+
+        .endereco {
+            font-size: 0.8rem;
+            margin-top: 8px;
+            color: #888888;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #25D366;
+            padding: 10px 22px;
+            border-radius: 50px;
+            color: white;
+            font-weight: bold;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 99;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(37,211,102,0.3);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            font-size: 3rem;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .modal-close:hover {
+            color: #FF6B00;
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h2 {
+                font-size: 1.8rem;
+            }
+            .navbar {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .container {
+                padding: 0 20px;
+            }
+            .footer-grid {
+                flex-direction: column;
+                text-align: center;
+            }
+            .membro-foto {
+                height: 280px;
+            }
+            .projeto-img-container {
+                height: 220px;
+            }
+            .mapa-link {
+                justify-content: center;
+            }
+            .blog-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+            .blog-img {
+                height: 220px;
+            }
+            .blog-content h3 {
+                font-size: 1.3rem;
+            }
+            .equipe-grid {
+                flex-direction: column;
+                align-items: center;
+            }
+            .modal-close {
+                top: 15px;
+                right: 20px;
+                font-size: 2rem;
+            }
+            .feedback-card {
+                width: 280px;
+                padding: 18px;
+            }
+            .feedback-avatar {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">
+                <h1>BRAVOS <span>planejados</span></h1>
+                <p>INTERIORES · ALTO PADRÃO · SOB MEDIDA</p>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#projetos">Projetos</a></li>
+                <li><a href="#diferenciais">Diferenciais</a></li>
+                <li><a href="#feedbacks">Depoimentos</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contato" class="btn-nav"><i class="fab fa-whatsapp"></i> Orçamento</a></li>
+            </ul>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">+12 anos de excelência em móveis planejados</div>
+                <h2>Crie o ambiente dos seus sonhos com móveis planejados de alto padrão</h2>
+                <p>Design exclusivo, MDF premium, ferragens alemãs e parcelamento facilitado. Transformamos sua casa com personalidade e sofisticação.</p>
+                <a href="#contato" class="btn-primary">Falar com especialista →</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="diferenciais" class="premium-diffs">
+        <div class="container">
+            <h2 style="font-size: 2rem; text-align: center; margin-bottom: 12px; color: #FFFFFF;" class="animate-on-scroll fade-up">Por que a Bravos é referência?</h2>
+            <p style="text-align: center; max-width: 700px; margin: 0 auto 15px; font-size: 0.9rem; color: #AAAAAA;" class="animate-on-scroll fade-up">Qualidade, inovação e atendimento personalizado que transformam sonhos em realidade</p>
+            <div class="diffs-grid">
+                <div class="diff-card animate-on-scroll fade-left"><i class="fas fa-crown"></i><h3>Materiais Premium</h3><p>MDF de alta densidade, MDP Ultra e ferragens Blum</p></div>
+                <div class="diff-card animate-on-scroll zoom"><i class="fas fa-vr-cardboard"></i><h3>Projeto 3D Realista</h3><p>Visualize cada detalhe antes da produção</p></div>
+                <div class="diff-card animate-on-scroll fade-right"><i class="fas fa-tools"></i><h3>Montagem Especializada</h3><p>Equipe própria e treinada</p></div>
+                <div class="diff-card animate-on-scroll fade-up"><i class="fas fa-hand-holding-usd"></i><h3>Parcele em 12x</h3><p>Boleto parcelado ou cartão de crédito</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projetos" class="projetos-section">
+        <div class="container">
+            <h2 style="font-size: 2rem; text-align: center; color: #FFFFFF;" class="animate-on-scroll fade-up">Nossos projetos exclusivos</h2>
+            <p style="text-align: center; max-width: 700px; margin: 12px auto 0; font-size: 0.9rem; color: #AAAAAA;" class="animate-on-scroll fade-up">Conheça alguns dos ambientes que já transformamos</p>
+            <div class="projetos-grid" id="projetosGrid"></div>
+        </div>
+    </section>
+
+    <!-- FEEDBACK SECTION - CARROSSEL DUPLO ESTILO GOOGLE -->
+    <section id="feedbacks" class="feedback-section">
+        <div class="container">
+            <h2 style="font-size: 2rem; text-align: center; color: #FFFFFF;" class="animate-on-scroll fade-up"> Veja O Que Nossos Clientes Dizem Sobre Nós </h2>
+            <p style="text-align: center; color: #AAAAAA; margin-top: 12px; font-size: 0.9rem;" class="animate-on-scroll fade-up">Feedbacks reais de quem já realizou o sonho do ambiente planejado</p>
+        </div>
+
+        <!-- Carrossel superior - vai para DIREITA -->
+        <div class="carousel-right">
+            <div class="carousel-right-track" id="feedbackTrackRight"></div>
+        </div>
+
+        <!-- Carrossel inferior - vai para ESQUERDA -->
+        <div class="carousel-left">
+            <div class="carousel-left-track" id="feedbackTrackLeft"></div>
+        </div>
+    </section>
+
+    <section class="blog-section">
+        <div class="container">
+            <h2 style="font-size: 2rem; text-align: center; color: #FFFFFF;" class="animate-on-scroll fade-up">Dicas e tendências</h2>
+            <p style="text-align: center; margin-bottom: 40px; font-size: 0.9rem; color: #AAAAAA;" class="animate-on-scroll fade-up">Fique por dentro das novidades do mundo dos móveis planejados</p>
+            <div class="blog-grid">
+                <div class="blog-card animate-on-scroll zoom">
+                    <div class="blog-img" onclick="openModal('imagens/1.png')">
+                        <img src="imagens/1.png" alt="5 tendências para salas 2025">
+                    </div>
+                    <div class="blog-content">
+                        <h3>5 tendências para salas 2026</h3>
+                        <p>Descubra as cores e texturas que vão dominar o próximo ano.</p>
+                        <div class="blog-details">
+                            <div class="detail-item"><span class="detail-number">01</span><span class="detail-text">MADEIRA NATURAL - O aconchego dos tons amadeirados continua em alta.</span></div>
+                            <div class="detail-item"><span class="detail-number">02</span><span class="detail-text">VERDES SUAVES - Tons de verde trazem frescor e equilíbrio.</span></div>
+                            <div class="detail-item"><span class="detail-number">03</span><span class="detail-text">TONES TERROSOS - Bege, areia, terracota criam ambientes acolhedores.</span></div>
+                            <div class="detail-item"><span class="detail-number">04</span><span class="detail-text">TEXTURAS EM EVIDÊNCIA - Ripas e superfícies táteis agregam profundidade.</span></div>
+                            <div class="detail-item"><span class="detail-number">05</span><span class="detail-text">ILUMINAÇÃO INTEGRADA - Luzes embutidas que transformam o ambiente.</span></div>
+                        </div>
+                        <a href="#contato" class="btn-blog">FALE COM UM ESPECIALISTA →</a>
+                    </div>
+                </div>
+
+                <div class="blog-card animate-on-scroll zoom">
+                    <div class="blog-img" onclick="openModal('imagens/2.png')">
+                        <img src="imagens/2.png" alt="Cozinhas integradas">
+                    </div>
+                    <div class="blog-content">
+                        <h3>Cozinhas integradas</h3>
+                        <p>Como otimizar espaços com móveis planejados.</p>
+                        <div class="blog-details">
+                            <div class="detail-item"><i class="fas fa-check-circle"></i><span>APROVEITAMENTO INTELIGENTE - Cada centímetro utilizado de forma estratégica</span></div>
+                            <div class="detail-item"><i class="fas fa-check-circle"></i><span>DESIGN SOB MEDIDA - Projetos personalizados para seu estilo de vida</span></div>
+                            <div class="detail-item"><i class="fas fa-check-circle"></i><span>MAIS ORGANIZAÇÃO - Soluções que facilitam o dia a dia</span></div>
+                            <div class="detail-item"><i class="fas fa-check-circle"></i><span>INTEGRAÇÃO PERFEITA - Conexão entre cozinha, sala e outros ambientes</span></div>
+                            <div class="detail-item"><i class="fas fa-check-circle"></i><span>QUALIDADE QUE DURA - Materiais de alto padrão e acabamento impecável</span></div>
+                        </div>
+                        <a href="#contato" class="btn-blog">FALE COM UM ESPECIALISTA →</a>
+                    </div>
+                </div>
+
+                <div class="blog-card animate-on-scroll zoom">
+                    <div class="blog-img" onclick="openModal('imagens/3.png')">
+                        <img src="imagens/3.png" alt="Closets dos sonhos">
+                    </div>
+                    <div class="blog-content">
+                        <h3>Closets dos sonhos</h3>
+                        <p>Organização e estilo para seu quarto.</p>
+                        <div class="blog-details">
+                            <div class="detail-item"><i class="fas fa-check-circle"></i><span>ORGANIZAÇÃO INTELIGENTE - Cada item em seu lugar</span></div>
+                            <div class="detail-item"><i class="fas fa-check-circle"></i><span>APROVEITAMENTO TOTAL - Projetos sob medida</span></div>
+                            <div class="detail-item"><i class="fas fa-check-circle"></i><span>PERSONALIZAÇÃO COMPLETA - Do acabamento aos acessórios</span></div>
+                            <div class="detail-item"><i class="fas fa-check-circle"></i><span>PRESERVAÇÃO DAS PEÇAS - Divisórias ideais para conservar roupas</span></div>
+                            <div class="detail-item"><i class="fas fa-check-circle"></i><span>BELEZA E SOFISTICAÇÃO - Design que valoriza seu quarto</span></div>
+                        </div>
+                        <a href="#contato" class="btn-blog">FALE COM UM ESPECIALISTA →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <section class="equipe-section">
+    <div class="container">
+        <h2 style="font-size: 2rem; text-align: center; color: #FFFFFF;" class="animate-on-scroll fade-up">Nossa equipe</h2>
+        <p style="text-align: center; margin-bottom: 40px; font-size: 0.9rem; color: #AAAAAA;" class="animate-on-scroll fade-up">Profissionais apaixonados por transformar lares</p>
+        <div class="equipe-grid" style="display: flex; justify-content: center;">
+            <div class="membro-card animate-on-scroll fade-up" style="max-width: 400px; width: 100%; text-align: center; padding: 30px 20px; border-radius: 28px; background: #1A1A1A;">
+                <!-- Foto redonda com melhor ajuste -->
+                <div class="membro-foto" style="width: 200px; height: 200px; margin: 0 auto 20px; border-radius: 50%; overflow: hidden; background: #2A2A2A; border: 3px solid #FF6B00;">
+                    <img src="imagens/equipe.jpeg" alt="Equipe Bravos" style="width: 100%; height: 100%; object-fit: cover; object-position: center 20%;">
+                </div>
+                <!-- Nomes -->
+                <h3 style="font-size: 1.4rem;">Marcos Leite</h3>
+                <div class="cargo" style="color: #FF6B00; margin-bottom: 5px;">Designer</div>
+                <h3 style="font-size: 1.4rem; margin-top: 15px;">Jonatha Oliveira</h3>
+                <div class="cargo" style="color: #FF6B00;">Designer</div>
+                <!-- Redes sociais -->
+                <div class="social-links" style="margin-top: 25px;">
+                    <a href="https://www.instagram.com/bravosplanejados/" target="_blank"><i class="fab fa-instagram fa-lg"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <section id="faq" class="faq-section">
+        <div class="container">
+            <h2 style="font-size: 2rem; text-align: center; color: #FFFFFF;" class="animate-on-scroll fade-up">Perguntas frequentes</h2>
+            <div class="faq-list" id="faqList"></div>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="cta-final animate-on-scroll zoom">
+            <h2>Pronto para transformar sua casa?</h2>
+            <p style="margin: 15px 0;">Inicie seu projeto agora e vamos criar algo incrível juntos</p>
+            <a href="#contato" class="btn-primary" style="background: white; color: #FF6B00; box-shadow: none;">Solicitar orçamento gratuito</a>
+        </div>
+    </div>
+
+    <section id="contato" style="padding: 50px 0; background: #0A0A0A;">
+        <div class="container">
+            <div style="max-width: 600px; margin: 0 auto; background: #1A1A1A; border-radius: 40px; padding: 40px;" class="animate-on-scroll fade-up">
+                <h3 style="text-align: center; font-size: 1.5rem; color: #FFFFFF;">Vamos conversar sobre seu projeto?</h3>
+                <p style="text-align: center; margin-bottom: 25px; font-size: 0.9rem; color: #AAAAAA;">Preencha e entraremos em contato via WhatsApp</p>
+                <form id="leadForm">
+                    <input type="text" placeholder="Seu nome completo" style="width:100%; margin: 10px 0; padding: 12px 18px; border-radius: 50px; border: 1px solid #2A2A2A; outline: none; background: #0A0A0A; color: #FFFFFF;" required>
+                    <input type="tel" placeholder="WhatsApp com DDD" style="width:100%; margin: 10px 0; padding: 12px 18px; border-radius: 50px; border: 1px solid #2A2A2A; outline: none; background: #0A0A0A; color: #FFFFFF;" required>
+                    <input type="text" placeholder="Bairro / Cidade" style="width:100%; margin: 10px 0; padding: 12px 18px; border-radius: 50px; border: 1px solid #2A2A2A; outline: none; background: #0A0A0A; color: #FFFFFF;">
+                    <textarea rows="3" placeholder="Ambientes que gostaria de planejar..." style="width:100%; margin: 10px 0; padding: 12px 18px; border-radius: 25px; border: 1px solid #2A2A2A; outline: none; background: #0A0A0A; color: #FFFFFF;"></textarea>
+                    <button type="submit" class="btn-primary" style="width:100%; border: none;">📱 Enviar e agendar apresentação</button>
+                </form>
+                <p style="text-align: center; margin-top: 15px; font-size: 0.75rem; color: #888888;">*Apresentações presenciais sem custo de projeto</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>BRAVOS planejados</h3>
+                <p>Móveis planejados de alto padrão</p>
+                <p style="margin-top: 12px;"><i class="fab fa-instagram"></i> @bravosplanejados</p>
+                <p><i class="fab fa-facebook"></i> /bravosplanejados</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contato</h4>
+                <p><i class="fab fa-whatsapp"></i> (21) 99437-4589</p>
+                <p><i class="fas fa-phone"></i> (21) 99437-4589</p>
+                <p><i class="fas fa-envelope"></i> bravosplanejadoscentral@gmail.com</p>
+            </div>
+            <div class="footer-col">
+                <h4>Horário de atendimento</h4>
+                <p>Seg a Sex: 9h às 17h</p>
+                <p>Sábado: 9h às 14h</p>
+                
+                <div class="mapa-container">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <p><strong>Onde nos encontrar:</strong></p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Rua+Exemplo,+123+-+Centro,+Rio+de+Janeiro+-+RJ" target="_blank" class="mapa-link">
+                        <i class="fas fa-map-pin fa-2x"></i>
+                        <span>📍 Ver localização no Google Maps</span>
+                    </a>
+                    <p class="endereco">Rua Exemplo, 123 - Centro<br>Rio de Janeiro - RJ, 20000-000</p>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; padding-top: 30px; border-top: 1px solid #2A2A2A; margin-top: 15px;">
+            <p style="font-size: 0.75rem;">© 2025 Bravos Planejados | Interiores - Transformando sonhos em realidade há mais de 12 anos</p>
+        </div>
+    </div>
+</footer>
+
+<a href="https://wa.me/5521994374589?text=Olá! Gostaria de Orçamento de Móveis Planejados" class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp fa-lg"></i> Fale com um designer
+</a>
+
+<div id="imageModal" class="modal" onclick="closeModal()">
+    <span class="modal-close" onclick="closeModal()">&times;</span>
+    <img id="modalImage" src="" alt="Imagem ampliada">
+</div>
+
+<script>
+    // PROJETOS COM IMAGEM
+    const projetos = [
+        { nome: "Sala Contemporânea", imagem: "imagens/sala - armário vidraçaria.jpg", desc: "Painel de TV com iluminação LED embutida + cristaleira iluminada e marcenaria planejada. Design moderno, aconchegante e funcional." },
+        { nome: "Cozinha Moderna Compacta", imagem: "imagens/cozinha.jpg", desc: "Móveis planejados com contraste entre tons escuros e amadeirado, bancada em pedra preta e iluminação em LED." },
+        { nome: "Suíte Moderna Aconchegante", imagem: "imagens/quarto.jpeg", desc: "Cabeceira com painel decorativo, iluminação indireta e espelho amplo." },
+        { nome: "Banheiro Moderno Elegante", imagem: "imagens/banheiro.png", desc: "Bancada em pedra com cuba embutida, espelho com iluminação LED e marcenaria planejada." },
+        { nome: "Área de Serviço", imagem: "imagens/area de serviço.jpeg", desc: "Área de serviço compacta e funcional, com armários planejados, bancada em granito." },
+        { nome: "Cozinha Gourmet", imagem: "imagens/cozinha verde.jpeg", desc: "Cozinha moderna e espaçosa, com armários planejados em tons amadeirado e verde, bancadas em granito e excelente aproveitamento de espaço. Ambiente elegante, funcional e bem iluminado." }
+    ];
+
+    const gridProjetos = document.getElementById('projetosGrid');
+    gridProjetos.innerHTML = projetos.map((p, index) => `
+        <div class="projeto-card animate-on-scroll fade-up" style="transition-delay: ${index * 0.1}s">
+            <div class="projeto-img-container" onclick="openModal('${p.imagem}')">
+                <img src="${p.imagem}" alt="${p.nome}">
+            </div>
+            <div class="projeto-info">
+                <h3>${p.nome}</h3>
+                <p>${p.desc}</p>
+            </div>
+        </div>
+    `).join('');
+
+// FEEDBACKS - ESTILO GOOGLE COM FOTO DE PERFIL E ESTRELAS VARIADAS (25 PESSOAS)
+const feedbacks = [
+    { nome: "Mariana Silva", avatar: "M", texto: "Atendimento impecável! Minha cozinha ficou dos sonhos, entregaram antes do prazo. Super recomendo a Bravos!", estrelas: 5, data: "2 meses atrás" },
+    { nome: "Carlos Alberto", avatar: "C", texto: "Profissionais sérios e comprometidos. O projeto 3D me ajudou a visualizar tudo. Nota 1000!", estrelas: 5, data: "1 mês atrás" },
+    { nome: "Fernanda Lima", avatar: "F", texto: "Melhor empresa de móveis planejados do Rio. Acabamento perfeito e garantia de 5 anos me deixou tranquila.", estrelas: 5, data: "3 anos atrás" },
+    { nome: "Rafael Souza", avatar: "R", texto: "Atendimento nota 10! Fizeram todo o design do meu apartamento, desde a parte elétrica até os móveis.", estrelas: 4.5, data: "1 semana atrás" },
+    { nome: "Juliana Costa", avatar: "J", texto: "Projeto show de bola! Minha sala ficou linda, com iluminação integrada e móveis planejados perfeitamente.", estrelas: 5, data: "5semanas atrás" },
+    { nome: "Thiago Oliveira", avatar: "T", texto: "Fechamos o apto inteiro com a Bravos. Processo transparente e resultado lindo demais. Recomendo!", estrelas: 5, data: "6 meses atrás" },
+    { nome: "Patrícia Martins", avatar: "P", texto: "Design surpreendente, usaram materiais de altíssima qualidade. Minha cozinha ficou um espetáculo!", estrelas: 5, data: "3 dias atrás" },
+    { nome: "Ricardo Alves", avatar: "R", texto: "Ótimo custo-benefício, cumpriram o prazo e o acabamento é impecável. Vou indicar para todos!", estrelas: 4.5, data: "7 meses atrás" },
+    { nome: "Amanda Santos", avatar: "A", texto: "Desde o primeiro contato até a entrega final, tudo perfeito! Minha sala ficou exatamente como sonhei.", estrelas: 5, data: "2 meses atrás" },
+    { nome: "Bruno Costa", avatar: "B", texto: "Equipe muito atenciosa e profissional. O projeto foi entregue antes do prazo e com qualidade superior.", estrelas: 5, data: "3 semanas atrás" },
+    { nome: "Carla Mendes", avatar: "C", texto: "Recomendo de olhos fechados! Transformaram meu apartamento em um lar dos sonhos.", estrelas: 5, data: "1 mês atrás" },
+    { nome: "Daniel Oliveira", avatar: "D", texto: "Profissionais extremamente caprichosos. Meu home office ficou funcional e muito bonito.", estrelas: 4, data: "2 semanas atrás" },
+    { nome: "Eduarda Lima", avatar: "E", texto: "Atendimento personalizado e materiais de primeira. Minha cozinha integrada ficou espetacular!", estrelas: 5, data: "15 dias atrás" },
+    { nome: "Felipe Rocha", avatar: "F", texto: "Melhor investimento que fiz na minha casa. O closet ficou dos sonhos, muito funcional.", estrelas: 4.5, data: "1 semana atrás" },
+    { nome: "Gabriela Souza", avatar: "G", texto: "Superou todas as expectativas! Design moderno e equipe muito profissional.", estrelas: 5, data: "5 meses atrás" },
+    { nome: "Henrique Almeida", avatar: "H", texto: "Desde o orçamento até a instalação, tudo muito transparente. Recomendo a Bravos!", estrelas: 4, data: "4 semanas atrás" },
+    { nome: "Isabela Ferreira", avatar: "I", texto: "Fiquei impressionada com a qualidade dos móveis e a atenção aos detalhes. Nota 10!", estrelas: 5, data: "8 mês atrás" },
+    { nome: "João Pedro", avatar: "J", texto: "Equipe pontual e muito competente. Meu quarto ficou incrível, valeu cada centavo.", estrelas: 5, data: "4 semanas atrás" },
+    { nome: "Karina Lopes", avatar: "K", texto: "Atendimento diferenciado desde o primeiro contato. O projeto 3D me ajudou muito a visualizar.", estrelas: 4.5, data: "5 dias atrás" },
+    { nome: "Leonardo Martins", avatar: "L", texto: "Profissionais muito criativos e atentos às necessidades do cliente. Amei o resultado!", estrelas: 5, data: "1 semana atrás" },
+    { nome: "Marcela Torres", avatar: "M", texto: "Minha área de serviço ficou super funcional e organizada. Adorei o projeto!", estrelas: 3.5, data: "3 semanas atrás" },
+    { nome: "Nathan Silva", avatar: "N", texto: "Empresa séria e comprometida. Fizeram meu apartamento ficar com uma cara nova e moderna.", estrelas: 5, data: "2 meses atrás" },
+    { nome: "Olivia Campos", avatar: "O", texto: "Atendimento nota 1000! Minha cozinha planejada ficou exatamente como imaginei.", estrelas: 5, data: "1 semana atrás" },
+    { nome: "Paulo Ricardo", avatar: "P", texto: "Qualidade impecável e entrega no prazo combinado. Super recomendo a Bravos!", estrelas: 5, data: "2 semanas atrás" },
+    { nome: "Luciana Mendes", avatar: "L", texto: "Gostei muito do resultado, mas o prazo foi um pouco maior que o esperado. No geral, valeu a pena.", estrelas: 4, data: "1 mês atrás" }
+];
+
+// Função para renderizar estrelas (agora suporta números decimais como 3.5, 4.5)
+function criarFeedbackCard(fb) {
+    const estrelasInteiras = Math.floor(fb.estrelas);
+    const temMeiaEstrela = fb.estrelas % 1 !== 0;
+    let estrelasHtml = '';
+    
+    for (let i = 0; i < 5; i++) {
+        if (i < estrelasInteiras) {
+            estrelasHtml += `<i class="fas fa-star"></i>`;
+        } else if (i === estrelasInteiras && temMeiaEstrela) {
+            estrelasHtml += `<i class="fas fa-star-half-alt"></i>`;
+        } else {
+            estrelasHtml += `<i class="far fa-star"></i>`;
+        }
+    }
+    
+    return `
+        <div class="feedback-card">
+            <div class="feedback-header">
+                <div class="feedback-avatar">${fb.avatar}</div>
+                <div class="feedback-info">
+                    <div class="feedback-name">${fb.nome}</div>
+                    <div class="feedback-date">${fb.data}</div>
+                </div>
+            </div>
+            <div class="feedback-stars">${estrelasHtml}</div>
+            <div class="feedback-text">"${fb.texto}"</div>
+            <div class="feedback-source">
+                <i class="fab fa-google"></i>
+                <span>Avaliação do Google</span>
+            </div>
+        </div>
+    `;
+}
+    // Carrossel superior (vai para direita)
+    const trackRight = document.getElementById('feedbackTrackRight');
+    let allCardsRight = '';
+    for (let i = 0; i < 3; i++) {
+        feedbacks.forEach(fb => { allCardsRight += criarFeedbackCard(fb); });
+    }
+    trackRight.innerHTML = allCardsRight;
+
+    // Carrossel inferior (vai para esquerda) - mesma ordem mas invertida
+    const trackLeft = document.getElementById('feedbackTrackLeft');
+    let allCardsLeft = '';
+    for (let i = 0; i < 3; i++) {
+        [...feedbacks].reverse().forEach(fb => { allCardsLeft += criarFeedbackCard(fb); });
+    }
+    trackLeft.innerHTML = allCardsLeft;
+
+    // FAQ
+    const faqData = [
+        { q: "Como solicitar um orçamento?", a: "Preencha o formulário em nosso site. Em seguida, agendamos uma reunião presencial para briefing e apresentação do projeto 3D." },
+        { q: "Qual o prazo de entrega?", a: "Até 40 dias úteis após aprovação do projeto executivo. Frequentemente entregamos antes do prazo." },
+        { q: "Vocês fazem design de interiores completo?", a: "Sim! Oferecemos plantas elétricas, hidráulicas, luminotécnica e projeto de móveis." },
+        { q: "Garantia de 2 anos cobre o quê?", a: "Cobertura total para estrutura de madeira (MDF/MDP) e 1 ano para ferragens." },
+        { q: "Atendem toda a região metropolitana?", a: "Sim! Zona Sul, Zona Norte, Zona Oeste, Baixada Fluminense, Niterói e Grande Rio." },
+        { q: "O projeto tem custo?", a: "Não cobramos pela elaboração do projeto. A apresentação é presencial sem custo adicional." }
+    ];
+
+    const faqDiv = document.getElementById('faqList');
+    faqDiv.innerHTML = faqData.map((item, idx) => `
+        <div class="faq-item animate-on-scroll fade-up" style="transition-delay: ${idx * 0.05}s">
+            <div class="faq-question" onclick="toggleFaq(this)">${item.q} <i class="fas fa-angle-down"></i></div>
+            <div class="faq-answer">${item.a}</div>
+        </div>
+    `).join('');
+
+    window.toggleFaq = (el) => {
+        const answer = el.parentElement.querySelector('.faq-answer');
+        answer.style.display = answer.style.display === 'none' ? 'block' : 'none';
+    };
+
+    document.getElementById('leadForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nome = document.querySelector('#leadForm input[placeholder="Seu nome completo"]').value;
+        const whatsapp = document.querySelector('#leadForm input[placeholder="WhatsApp com DDD"]').value;
+        const bairro = document.querySelector('#leadForm input[placeholder="Bairro / Cidade"]').value;
+        const mensagem = document.querySelector('#leadForm textarea').value;
+        const linkWhatsAppApi = "https://wa.me/5521994374589?text=Olá! Gostaria de Orçamento de Móveis Planejados";
+        const textoMensagem = `*NOVO PEDIDO DE ORÇAMENTO - BRAVOS PLANEJADOS*%0A%0A` +
+            `*Nome:* ${nome}%0A` +
+            `*WhatsApp:* ${whatsapp}%0A` +
+            `*Bairro/Cidade:* ${bairro}%0A` +
+            `*Ambientes que gostaria de planejar:* ${mensagem}%0A%0A` +
+            `*Solicitação enviada pelo site - Agendar apresentação presencial*`;
+        const urlWhatsApp = `${linkWhatsAppApi}&text=${textoMensagem}`;
+        window.open(urlWhatsApp, '_blank');
+        alert('✅ Redirecionando para o WhatsApp! Envie a mensagem para agendarmos sua apresentação.');
+        e.target.reset();
+    });
+
+    function openModal(imageSrc) {
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImage');
+        modal.classList.add('active');
+        modalImg.src = imageSrc;
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+        const modal = document.getElementById('imageModal');
+        modal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') { closeModal(); }
+    });
+
+    const animateElements = document.querySelectorAll('.animate-on-scroll');
+    function checkScroll() {
+        animateElements.forEach(element => {
+            const elementTop = element.getBoundingClientRect().top;
+            const windowHeight = window.innerHeight;
+            if (elementTop < windowHeight - 100) { element.classList.add('animated'); }
+        });
+    }
+    setTimeout(checkScroll, 100);
+    window.addEventListener('scroll', checkScroll);
+
+    window.addEventListener('scroll', function() {
+        const header = document.querySelector('header');
+        if (window.scrollY > 50) { header.classList.add('header-scroll'); } 
+        else { header.classList.remove('header-scroll'); }
+    });
+</script>
+</body>
+</html>
